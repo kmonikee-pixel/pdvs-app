@@ -36,6 +36,20 @@ service cloud.firestore {
       allow write: if admin();
     }
 
+    // gastos (empresa, pessoais e ajustes de caixinha): cada um mexe nos próprios; a administração vê todos
+    match /gastos/{id} {
+      allow read: if admin() || (vendedor() && resource.data.por == email());
+      allow create: if vendedor() && request.resource.data.por == email();
+      allow update: if (admin() || (vendedor() && resource.data.por == email())) && request.resource.data.por == resource.data.por;
+      allow delete: if admin() || (vendedor() && resource.data.por == email());
+    }
+
+    // fotos dos produtos (uma por código, imagem reduzida)
+    match /fotos/{id} {
+      allow read: if ativo();
+      allow write: if admin();
+    }
+
     // qualquer outra coisa: fechado
     match /{doc=**} {
       allow read, write: if false;

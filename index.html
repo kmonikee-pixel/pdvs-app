@@ -269,6 +269,32 @@ body:not(.vend) [data-vend]{display:none!important}
 .xls{margin-left:auto}
 .lote{flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px;padding:12px 14px}.lote select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--card);font-size:16px}
 pre,.scroll{overflow-x:auto}
+/* rolagem: toda lista longa rola dentro do próprio quadro, sem empurrar a tela */
+.rol{max-height:min(66dvh,620px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--line) transparent;border-radius:14px}
+.rol>table{border-radius:14px}.rol thead th{position:sticky;top:0;z-index:1}
+.grid.rol{padding:2px;align-content:start}
+ul.hist.rol{padding-right:4px}
+dialog{overflow-y:auto;overscroll-behavior:contain}
+dialog .rol{max-height:min(46dvh,420px)}
+.ptop .cb.cbx{display:flex!important}
+.chips.wrap{flex-wrap:wrap!important;overflow:visible!important;margin-inline:0!important;padding-inline:0!important}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duo .btn{min-height:48px;white-space:normal}
+input.big{font:800 30px "Barlow Condensed",Barlow,sans-serif!important;min-height:60px!important}
+/* caixa */
+.cxc.trava{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+.cxc .due .num{font-size:26px}
+.cxm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:8px;margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+.cxm small{display:block;color:var(--mute);font-size:12px}.cxm b{font:800 22px "Barlow Condensed",Barlow,sans-serif}
+details>summary{list-style:none}details>summary::-webkit-details-marker{display:none}details>summary b::after{content:" ▾";color:var(--mute)}details[open]>summary b::after{content:" ▴"}
+/* pix */
+.pixv{text-align:center;font-size:52px;font-weight:800;margin:2px 0 8px}
+.qr{background:#fff;padding:14px;border-radius:16px;width:min(300px,100%);margin:0 auto;display:grid;place-items:center;min-height:120px;border:1px solid var(--line)}.qr svg{width:100%;height:auto;display:block}
+.pixc{width:100%;font:13px/1.35 ui-monospace,Consolas,monospace;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--soft);color:var(--ink);resize:none;word-break:break-all}
+/* catálogo e fotos */
+.ph.big{width:100%;height:auto;aspect-ratio:1;border-radius:12px;border-style:solid}.ph.big i{font-size:13px}
+.fotoBox{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center}.fotoBox .ph.big{width:110px}.fotoBox small{grid-column:1/-1}
+.catg{grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr))}
+.pc{gap:6px}.prc{display:flex;gap:12px;flex-wrap:wrap;margin-top:2px}.prc small{display:block;color:var(--mute);font-size:12px}.prc b{font:800 22px "Barlow Condensed",Barlow,sans-serif}
 @media(max-width:900px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){
  .top{padding:calc(12px + var(--safeT)) 16px 14px}.sky,.acts .btn,.top p{display:none}.logo{width:40px;height:40px;border-radius:50%}.top h1{font-size:26px}
@@ -288,6 +314,11 @@ pre,.scroll{overflow-x:auto}
  .mets.m3,.mets.m4{grid-template-columns:repeat(2,minmax(0,1fr))}.mets.m3 .met:first-child{grid-column:span 2}
  .rec .rb.two{grid-template-columns:1fr}
  .alerts{grid-template-columns:repeat(2,minmax(0,1fr))}.al .num{font-size:22px}.al small{font-size:13px}
+ .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px;scroll-snap-type:x proximity}.chips::-webkit-scrollbar{display:none}.chips .chip{flex:none;scroll-snap-align:start}
+ .rk .chips{margin-inline:-16px}
+ .rol{max-height:62dvh}
+ .catg{grid-template-columns:repeat(2,minmax(0,1fr))}.prc b{font-size:19px}
+ .pixv{font-size:44px}
  .tabs .dsk{display:none!important}
  main{padding:18px 16px calc(150px + var(--safeB))}
  #toast{bottom:calc(150px + var(--safeB))}
@@ -340,11 +371,13 @@ pre,.scroll{overflow-x:auto}
   <a href="#repor" class="dsk" data-gest><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Repor</a>
   <a href="#pontos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Pontos</a>
   <a href="#time" data-admin hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3 3 0 0 1 0 6M18 14c2 .8 3 2.8 3 6"/></svg>Equipe</a>
+  <a href="#caixa" data-w><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a1 1 0 0 1-1-1z"/><path d="M4 7l11-3v3"/><circle cx="16" cy="13.5" r="1.4"/></svg>Caixa</a>
   <a href="#produtos" class="dsk" data-gest>Produtos</a>
+  <a href="#logistica" class="dsk">Logística</a>
   <a href="#mais"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Mais</a>
 </nav>
 <main id="view"><div class="empty">Carregando…</div></main>
-<button class="fab" data-act="newPed" aria-label="Registrar pedido ou visita">+</button>
+<button class="fab" data-act="fab" aria-label="Registrar pedido, visita ou gasto">+</button>
 </div>
 <dialog id="dlg"><div id="dlgIn"></div></dialog>
 <div id="toast" role="status"><span id="tMsg"></span><button id="tBtn" hidden>Desfazer</button></div>
